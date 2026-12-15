@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -71,14 +72,21 @@ namespace ArenaSurvival
 
         SpriteLife life;
 
+        // 지금 필드에 나와 있는 몬스터 (플레이어가 대시·피격 무적 중에 몬스터를 통과할 때 쓴다)
+        public static readonly List<EnemyBase> Live = new List<EnemyBase>();
+        public Collider2D BodyCollider { get; private set; }
+
         protected virtual void Awake()
         {
             body = GetComponent<Rigidbody2D>();
             life = GetComponent<SpriteLife>();
             baseColor = bodyRenderer.color;
-            var collider = GetComponent<Collider2D>();
-            if (collider) bodyRadius = Mathf.Max(0.2f, collider.bounds.extents.x * 0.9f);
+            BodyCollider = GetComponent<Collider2D>();
+            if (BodyCollider) bodyRadius = Mathf.Max(0.2f, BodyCollider.bounds.extents.x * 0.9f);
         }
+
+        void OnEnable() => Live.Add(this);
+        void OnDisable() => Live.Remove(this);
 
         // 웨이브가 오를수록 속도와 체력 배율이 커진다.
         public virtual void Init(Transform target, float speedMultiplier, float healthMultiplier)

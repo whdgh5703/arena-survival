@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace ArenaSurvival
 {
-    // 필드에 떨어진 장비. 등급 색으로 빛나고, 플레이어가 닿으면 자동으로 줍는다.
+    // 필드에 떨어진 장비. 등급 색으로 빛나고, 플레이어가 닿으면 자동으로 줍는다. (직접 버린 장비는 줍지 않음)
     public class DroppedItem : MonoBehaviour
     {
         [SerializeField] SpriteRenderer icon;
@@ -14,16 +14,17 @@ namespace ArenaSurvival
         float despawnTime;
         float seed;
         Vector3 iconBase;
-        // 플레이어가 버린 장비: 한 번 벗어났다가 다시 닿아야 주울 수 있다.
-        bool blockedUntilExit;
+        // 플레이어가 가방에서 직접 버린 장비: 다시 주워지지 않는다. (자석·웨이브 끝 흡수도 받지 않음)
+        bool discarded;
 
         public ItemInstance Item { get; private set; }
+        public bool Discarded => discarded;
 
         public void Init(ItemInstance item, LootManager loot, bool droppedByPlayer)
         {
             Item = item;
             this.loot = loot;
-            blockedUntilExit = droppedByPlayer;
+            discarded = droppedByPlayer;
             despawnTime = Time.time + (droppedByPlayer ? playerDropLifetime : lifetime);
             seed = Random.value * 10f;
             iconBase = icon.transform.localPosition;
@@ -35,7 +36,9 @@ namespace ArenaSurvival
                 icon.color = Color.white;
             }
             else icon.color = color;
-            glow.color = new Color(color.r, color.g, color.b, 0.35f);
+            // 버린 장비는 주울 수 없다는 것을 알 수 있게 흐리게 보인다.
+            if (discarded) icon.color = new Color(icon.color.r, icon.color.g, icon.color.b, 0.45f);
+            glow.color = new Color(color.r, color.g, color.b, discarded ? 0.12f : 0.35f);
             pillar.color = new Color(color.r, color.g, color.b, 0.25f);
             // 전설은 빛기둥까지 세운다.
             pillar.enabled = item.grade == ItemGrade.Legendary;
@@ -43,8 +46,8 @@ namespace ArenaSurvival
 
         void Update()
         {
-            // 자석: 가까이 있으면 플레이어 쪽으로 끌려간다. (방금 버린 장비는 제외)
-            if (!blockedUntilExit && loot.CanAttract)
+            // 자석: 가까이 있으면 플레이어 쪽으로 끌려간다. (버린 장비는 제외)
+            if (!discarded && loot.CanAttract)
             {
                 Vector2 toPlayer = loot.PlayerPosition - (Vector2)transform.position;
                 if (toPlayer.magnitude < loot.MagnetRadius)
@@ -69,13 +72,8 @@ namespace ArenaSurvival
 
         void OnTriggerStay2D(Collider2D other)
         {
-            if (blockedUntilExit || !other.GetComponent<PlayerController>()) return;
+            if (discarded || !other.GetComponent<PlayerController>()) return;
             loot.TryPickup(this);
-        }
-
-        void OnTriggerExit2D(Collider2D other)
-        {
-            if (other.GetComponent<PlayerController>()) blockedUntilExit = false;
         }
     }
 }

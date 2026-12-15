@@ -113,7 +113,7 @@ namespace ArenaSurvival.Tests
 
             Time.timeScale = 2f;
             float start = Time.realtimeSinceStartup;
-            bool lifeTested = false, bagTested = false, legendTested = false, fullTested = false, bossShot = false, combatShot = false;
+            bool lifeTested = false, bagTested = false, legendTested = false, fullTested = false, bossShot = false, combatShot = false; bool ghostTested = false;
             while ((game.Playing || game.State == GameState.Upgrade) && Time.realtimeSinceStartup - start < 420f)
             {
                 if (game.State == GameState.Upgrade)
@@ -133,6 +133,7 @@ namespace ArenaSurvival.Tests
                 }
                 if (mode == "" && waves.CurrentWave >= 2 && !bagTested) { bagTested = true; yield return BagTest(); continue; }
                 if (mode == "" && waves.CurrentWave >= 2 && !legendTested) { legendTested = true; yield return LegendaryTest(); continue; }
+                if (mode == "" && waves.CurrentWave >= 2 && !ghostTested && FindObjectsByType<EnemyBase>().Length >= 2) { ghostTested = true; yield return GhostTest(); continue; }
                 if (mode == "" && waves.CurrentWave >= 2 && !lifeTested && FindObjectsByType<EnemyBase>().Length >= 3) { lifeTested = true; yield return LifestealTest(); continue; }
                 if (mode == "" && waves.CurrentWave >= 3 && !fullTested) { fullTested = true; yield return BagFullTest(); continue; }
                 if (!combatShot && waves.CurrentWave >= 3 && FindObjectsByType<EnemyBase>().Length >= 5) { combatShot = true; Shot("06_combat"); }
@@ -414,9 +415,26 @@ namespace ArenaSurvival.Tests
             yield return BattleEquipTest();
             yield return Press(Key.Tab);
             Log($"after tab state={game.State} timeScale={Time.timeScale}");
-            // 떨어뜨린 장비는 플레이어가 벗어났다 돌아와야 다시 주워진다.
-            yield return new WaitForSeconds(0.5f);
-            Log($"dropped item still on field while standing on it={loot.FieldCount > field}");
+            // 직접 버린 장비는 벗어났다 다시 밟아도, 웨이브 끝 흡수(Vacuum)로도 다시 주워지지 않는다.
+            var discarded = new List<DroppedItem>();
+            foreach (var d in FindObjectsByType<DroppedItem>()) if (d.Discarded) discarded.Add(d);
+            var body = player.GetComponent<Rigidbody2D>();
+            int lost = 0;
+            foreach (var d in discarded)
+            {
+                if (!d) { lost++; continue; }
+                Vector2 spot = d.transform.position;
+                body.position = spot + Vector2.right * 3f;
+                yield return new WaitForSeconds(0.25f);
+                if (!d) { lost++; continue; }
+                body.position = spot;
+                yield return new WaitForSeconds(0.35f);
+                if (!d) lost++;
+            }
+            loot.Vacuum();
+            yield return new WaitForSeconds(1.6f);
+            foreach (var d in discarded) if (!d) lost++;
+            Log($"DISCARD stays dropped={discarded.Count} pickedBack={lost} {(discarded.Count > 0 && lost == 0 ? "OK" : "FAIL")}");
         }
 
         // 전투 중 가방에서 장착: 업그레이드는 유지되고, 장비 효과 차이만큼만 능력치·체력이 바뀌는지
@@ -448,6 +466,54 @@ namespace ArenaSurvival.Tests
             yield return null;
             bool back = stats.MaxHealth == max0 + (inventory.GetBonus().maxHealth - bonus0.maxHealth) && stats.Damage == dmg0 + (inventory.GetBonus().damage - bonus0.damage) && hp.Max == stats.MaxHealth;
             Log($"BATTLE UNEQUIP max={stats.MaxHealth} dmg={stats.Damage} hp={hp.Current}/{hp.Max} {(back ? "OK" : "FAIL")}");
+        }
+
+        // 몬스터 통과: 몬스터 2마리를 바로 앞에 세워 두고 대시하면 막히지 않고 뒤로 빠져나가는지,
+        // 무적이 끝나면 다시 부딪히게(충돌 무시가 풀리게) 되는지
+        IEnumerator GhostTest()
+        {
+            Release();
+            yield return new WaitForSeconds(1.2f); // 이전 피격 무적이 끝나길 기다림
+            var keys = new[] { new[] { Key.D }, new[] { Key.A }, new[] { Key.W }, new[] { Key.S }, new[] { Key.W, Key.D }, new[] { Key.W, Key.A }, new[] { Key.S, Key.D }, new[] { Key.S, Key.A } };
+            Vector2 from = player.transform.position; Vector2 dir = Vector2.zero; Key[] chosen = null;
+            foreach (var k in keys)
+            {
+                var d = Vector2.zero;
+                foreach (var key in k) d += key == Key.D ? Vector2.right : key == Key.A ? Vector2.left : key == Key.W ? Vector2.up : Vector2.down;
+                d.Normalize();
+                bool clear = true;
+                foreach (var hit in Physics2D.CircleCastAll(from, 0.4f, d, 3.2f))
+                    if (!hit.collider.isTrigger && !hit.collider.GetComponentInParent<EnemyBase>() && !hit.collider.GetComponentInParent<PlayerController>()) { clear = false; break; }
+                if (clear) { dir = d; chosen = k; break; }
+            }
+            if (chosen == null) { Log("GHOST skipped (no clear direction)"); yield break; }
+            var blockers = new List<EnemyBase>();
+            foreach (var e in FindObjectsByType<EnemyBase>()) if (!(e is BossEnemy) && blockers.Count < 2) blockers.Add(e);
+            var side = new Vector2(-dir.y, dir.x);
+            for (int i = 0; i < blockers.Count; i++)
+            {
+                var b = blockers[i].GetComponent<Rigidbody2D>();
+                b.position = from + dir * 1.0f + side * (i == 0 ? 0.25f : -0.25f);
+                b.linearVelocity = Vector2.zero;
+            }
+            Physics2D.SyncTransforms();
+            var state = new KeyboardState(chosen); state.Set(Key.Space, true);
+            InputSystem.QueueStateEvent(Keyboard.current, state);
+            yield return new WaitForFixedUpdate();
+            bool ghostDuring = player.Ghost;
+            yield return new WaitForSeconds(0.2f);
+            InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+            float moved = Vector2.Dot((Vector2)player.transform.position - from, dir);
+            Shot("03b_dash_through");
+            // 무적(대시 직후 또는 다시 맞아 깜빡임)이 끝날 때까지 기다린 뒤 확인
+            float waitUntil = Time.time + 6f;
+            while (player.Ghost && Time.time < waitUntil) yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            var own = player.GetComponent<Collider2D>();
+            bool restored = true;
+            foreach (var e in blockers) if (e && e.BodyCollider && Physics2D.GetIgnoreCollision(own, e.BodyCollider)) restored = false;
+            bool ok = ghostDuring && moved > 1.6f && restored && !player.Ghost;
+            Log($"GHOST dir={dir} moved={moved:0.00} (blockers at 1.0) ghostDuring={ghostDuring} ghostNow={player.Ghost} restoredAfter={restored} {(ok ? "OK" : "FAIL")}");
         }
 
         IEnumerator LegendaryTest()

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -187,8 +188,37 @@ namespace ArenaSurvival
 
         void FixedUpdate()
         {
+            UpdateGhost();
             if (!active) return;
             body.linearVelocity = Dashing ? dashDirection * dashSpeed : move * stats.MoveSpeed;
+        }
+
+        // 몬스터 통과: 대시 중이거나 피격 후 깜빡이는 무적 시간 동안은 몬스터와 부딪히지 않고 지나간다.
+        // (몬스터 사이에 갇혔을 때 대시가 제자리에서 막히던 문제) 장애물·벽은 그대로 막는다.
+        // 무적이 끝나면 다시 부딪히므로, 그때 몬스터와 겹쳐 있으면 다시 피해를 받는다.
+        readonly HashSet<Collider2D> passing = new HashSet<Collider2D>();
+        Collider2D[] ownColliders;
+        public bool Ghost { get; private set; }
+
+        void UpdateGhost()
+        {
+            Ghost = active && health.Invincible;
+            if (ownColliders == null) ownColliders = GetComponents<Collider2D>();
+            if (Ghost)
+            {
+                foreach (var enemy in EnemyBase.Live)
+                {
+                    var other = enemy.BodyCollider;
+                    if (!other || !passing.Add(other)) continue;
+                    foreach (var own in ownColliders) if (!own.isTrigger) Physics2D.IgnoreCollision(own, other, true);
+                }
+            }
+            else if (passing.Count > 0)
+            {
+                foreach (var other in passing)
+                    if (other) foreach (var own in ownColliders) if (!own.isTrigger) Physics2D.IgnoreCollision(own, other, false);
+                passing.Clear();
+            }
         }
     }
 }

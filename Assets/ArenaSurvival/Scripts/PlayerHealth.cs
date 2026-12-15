@@ -59,6 +59,9 @@ namespace ArenaSurvival
             HealthChanged?.Invoke(Current, Max);
         }
 
+        // 대시 무적 또는 피격 후 깜빡이는 무적 중인지
+        public bool Invincible => !dead && Time.time < invincibleUntil;
+
         public float Ratio => Max > 0 ? (float)Current / Max : 0f;
 
         // 대시처럼 깜빡이지 않는 무적

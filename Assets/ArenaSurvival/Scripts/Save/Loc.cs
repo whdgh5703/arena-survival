@@ -178,7 +178,7 @@ namespace ArenaSurvival
             ["inv.bagHeader"] = ("가방  (일시정지)", "BAG  (PAUSED)"),
             ["inv.lobbySub"] = ("최고 기록  웨이브 {0}   처치 {1}   클리어 {2}회", "BEST  Wave {0}   Kills {1}   Clears {2}"),
             ["inv.fastest"] = ("   최단 {0}", "   Fastest {0}"),
-            ["inv.bagSub"] = ("장착하면 바로 적용돼요 · 버린 장비는 바닥에 떨어져요 (다시 밟으면 주워요)", "Equipping applies right away · dropped items fall on the floor (step on them again to pick up)"),
+            ["inv.bagSub"] = ("장착하면 바로 적용돼요 · 버린 장비는 바닥에 남고 다시 주울 수 없어요", "Equipping applies right away · dropped items stay on the floor and cannot be picked up again"),
             ["inv.equipped"] = ("장착 중", "EQUIPPED"),
             ["inv.bag"] = ("가방  {0} / {1}", "BAG  {0} / {1}"),
             ["inv.sort"] = ("정렬", "SORT"),
