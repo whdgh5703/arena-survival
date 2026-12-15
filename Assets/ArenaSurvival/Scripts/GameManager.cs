@@ -34,6 +34,7 @@ namespace ArenaSurvival
         // 지금 화면에 떠 있는 업그레이드 후보 3개
         public UpgradeData[] OfferedUpgrades { get; private set; }
         public IReadOnlyList<ItemInstance> RunItems => runItems;
+        public int RunUpgradeCount => runUpgrades.Count;
         public bool CanContinue => SaveSystem.Data.run.active;
         public StageData[] Stages => stages;
         // 로비에서 고른 스테이지, 지금 진행 중인 스테이지
@@ -302,6 +303,13 @@ namespace ArenaSurvival
             Time.timeScale = 1f;
             player.Begin();
             ChangeState(GameState.Playing);
+        }
+
+        // 전투 중 가방에서 장착/해제했을 때: 이번 판 업그레이드는 그대로 두고 장비 효과만 바로 반영한다.
+        public void ApplyEquipmentInBattle()
+        {
+            if (State != GameState.Bag && !Playing) return;
+            player.ChangeEquipment(inventory.GetBonus());
         }
 
         // 전투 중 가방에서 버린 장비는 플레이어 발밑에 떨어진다.

@@ -42,6 +42,16 @@ namespace ArenaSurvival
             HealthChanged?.Invoke(Current, Max);
         }
 
+        // 전투 중 장비를 바꿔 최대 체력이 달라질 때: 잃은 체력은 그대로 두고 최대치만 바꾼다.
+        // (체력 장비를 벗었다 다시 껴서 회복하는 일이 없도록, 늘어난 만큼만 더하고 줄어든 만큼만 뺀다)
+        public void ChangeMax(int max)
+        {
+            if (max == Max) return;
+            Current = Mathf.Clamp(Current + (max - Max), 1, max);
+            Max = max;
+            HealthChanged?.Invoke(Current, Max);
+        }
+
         public void Heal(int amount)
         {
             if (dead) return;

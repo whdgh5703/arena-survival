@@ -30,10 +30,28 @@ namespace ArenaSurvival
         public float Lifesteal { get; private set; }
         public event Action Changed;
 
+        // 이번 판에 고른 업그레이드 (전투 중 장비를 바꾸면 장비 효과를 다시 계산한 뒤 이 순서대로 다시 더한다)
+        readonly System.Collections.Generic.List<UpgradeData> applied = new System.Collections.Generic.List<UpgradeData>();
+
         void Awake() => ResetStats(new EquipmentBonus());
 
         // 새 판을 시작할 때: 업그레이드는 지우고 장비 효과만 반영한다.
         public void ResetStats(EquipmentBonus bonus)
+        {
+            applied.Clear();
+            SetEquipment(bonus);
+            Changed?.Invoke();
+        }
+
+        // 전투 중 장비를 바꿀 때: 장비 효과만 새로 바꾸고, 이번 판 업그레이드는 그대로 유지한다.
+        public void ChangeEquipment(EquipmentBonus bonus)
+        {
+            SetEquipment(bonus);
+            foreach (var upgrade in applied) AddUpgrade(upgrade);
+            Changed?.Invoke();
+        }
+
+        void SetEquipment(EquipmentBonus bonus)
         {
             MaxHealth = baseMaxHealth + bonus.maxHealth;
             MoveSpeed = baseMoveSpeed * (1f + bonus.moveSpeedPercent / 100f);
@@ -44,10 +62,16 @@ namespace ArenaSurvival
             DashCooldown = baseDashCooldown;
             CritChance = baseCritChance;
             Lifesteal = bonus.lifesteal;
-            Changed?.Invoke();
         }
 
         public void Apply(UpgradeData upgrade)
+        {
+            applied.Add(upgrade);
+            AddUpgrade(upgrade);
+            Changed?.Invoke();
+        }
+
+        void AddUpgrade(UpgradeData upgrade)
         {
             switch (upgrade.Type)
             {
@@ -60,7 +84,6 @@ namespace ArenaSurvival
                 case UpgradeType.DashCooldown: DashCooldown = Mathf.Max(0.3f, DashCooldown * upgrade.Amount); break;
                 case UpgradeType.CritChance: CritChance = Mathf.Min(1f, CritChance + upgrade.Amount); break;
             }
-            Changed?.Invoke();
         }
 
         public string Summary() =>

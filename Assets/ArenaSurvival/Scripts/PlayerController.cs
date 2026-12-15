@@ -85,6 +85,13 @@ namespace ArenaSurvival
             Particles.Burst(transform.position, new Color(1f, 0.3f, 0.4f), 5, 2.5f, 0.12f);
         }
 
+        // 전투 중 장비 교체: 업그레이드는 유지하고 장비 효과만 바꾼다.
+        public void ChangeEquipment(EquipmentBonus bonus)
+        {
+            stats.ChangeEquipment(bonus);
+            health.ChangeMax(stats.MaxHealth);
+        }
+
         public void ApplyUpgrade(UpgradeData upgrade)
         {
             stats.Apply(upgrade);

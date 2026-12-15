@@ -60,6 +60,7 @@ namespace ArenaSurvival
         bool multi;
         bool confirmingMany;
         bool confirmingSynth;
+        float? primaryHomeX;
 
         public Mode CurrentMode => mode;
         int PageCount => Mathf.Max(1, Mathf.CeilToInt(inventory.Capacity / (float)PageSize));
@@ -208,7 +209,8 @@ namespace ArenaSurvival
             return total;
         }
 
-        // 로비: 장착/해제  (여러 개 선택 중에는 "일반 모두" 체크)
+        // 장착/해제: 로비와 전투(가방 창) 모두 가능. 전투 중에는 바로 능력치에 반영된다.
+        // (여러 개 선택 중에는 "일반 모두" 체크)
         public void Primary()
         {
             if (multi)
@@ -219,7 +221,6 @@ namespace ArenaSurvival
                 Refresh();
                 return;
             }
-            if (mode != Mode.Lobby) return;
             if (selectedBag >= 0)
             {
                 var slot = (int)inventory.Bag[selectedBag].data.Slot;
@@ -237,6 +238,7 @@ namespace ArenaSurvival
                 }
                 else noticeText.text = Loc.Get("inv.bagFullNotice");
             }
+            if (mode == Mode.Battle) game.ApplyEquipmentInBattle();
             SoundManager.Play(Sfx.Select);
             Refresh();
         }
@@ -408,7 +410,12 @@ namespace ArenaSurvival
             bool canSynth = multi && inventory.CanSynthesize(marked);
             synthLabel.text = Loc.Get(canSynth ? "inv.synthReady" : "inv.synth");
             multiLabel.text = Loc.Get(multi ? "inv.multiDone" : "inv.multi");
-            primaryButton.gameObject.SetActive(lobby);
+            primaryButton.gameObject.SetActive(true);
+            // 전투 중에는 강화 버튼이 없으므로 장착 버튼을 그 자리로 옮겨 [장착][버리기]가 붙어 보이게 한다.
+            var primaryRect = (RectTransform)primaryButton.transform;
+            if (primaryHomeX == null) primaryHomeX = primaryRect.anchoredPosition.x;
+            float primaryX = !lobby && !multi ? ((RectTransform)enhanceButton.transform).anchoredPosition.x : primaryHomeX.Value;
+            primaryRect.anchoredPosition = new Vector2(primaryX, primaryRect.anchoredPosition.y);
             primaryLabel.text = Loc.Get(selectedEquip >= 0 ? "inv.unequip" : "inv.equip");
             primaryButton.interactable = item != null;
             enhanceButton.gameObject.SetActive(lobby);

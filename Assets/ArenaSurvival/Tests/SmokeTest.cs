@@ -411,11 +411,43 @@ namespace ArenaSurvival.Tests
             bool dropOk = inventory.Bag.Count == bag1 - 2 && loot.FieldCount == field1 + 2;
             Log($"MULTIDROP bag {bag1}->{inventory.Bag.Count} field {field1}->{loot.FieldCount} {(dropOk ? "OK" : "FAIL")}");
             view.ToggleMulti();
+            yield return BattleEquipTest();
             yield return Press(Key.Tab);
             Log($"after tab state={game.State} timeScale={Time.timeScale}");
             // 떨어뜨린 장비는 플레이어가 벗어났다 돌아와야 다시 주워진다.
             yield return new WaitForSeconds(0.5f);
             Log($"dropped item still on field while standing on it={loot.FieldCount > field}");
+        }
+
+        // 전투 중 가방에서 장착: 업그레이드는 유지되고, 장비 효과 차이만큼만 능력치·체력이 바뀌는지
+        IEnumerator BattleEquipTest()
+        {
+            var stats = player.Stats; var hp = player.Health;
+            var bonus0 = inventory.GetBonus();
+            int max0 = stats.MaxHealth, dmg0 = stats.Damage, cur0 = hp.Current;
+            var item = new ItemInstance(inventory.Database.Find("GuardPlate"), ItemGrade.Legendary);
+            inventory.TryAdd(item);
+            view.Sort();
+            int index = 0;
+            while (index < inventory.Bag.Count && inventory.Bag[index] != item) index++;
+            view.Click(Cell(false, index));
+            yield return null;
+            view.Primary();
+            yield return new WaitForSecondsRealtime(0.2f);
+            Shot("04c_bag_equip");
+            var bonus1 = inventory.GetBonus();
+            bool equipped = inventory.GetEquipped(item.data.Slot) == item;
+            int dMax = stats.MaxHealth - max0, dDmg = stats.Damage - dmg0;
+            bool ok = equipped && dMax == bonus1.maxHealth - bonus0.maxHealth && dDmg == bonus1.damage - bonus0.damage
+                      && hp.Max == stats.MaxHealth && hp.Current == Mathf.Clamp(cur0 + dMax, 1, hp.Max);
+            Log($"BATTLE EQUIP {item.DisplayName} equipped={equipped} upgrades={game.RunUpgradeCount} max {max0}->{stats.MaxHealth} (bonus {bonus0.maxHealth}->{bonus1.maxHealth}) dmg {dmg0}->{stats.Damage} (bonus {bonus0.damage}->{bonus1.damage}) hp {cur0}->{hp.Current}/{hp.Max} {(ok ? "OK" : "FAIL")}");
+            // 다시 해제하면 원래 값으로 돌아오는지
+            view.Click(Cell(true, (int)item.data.Slot));
+            yield return null;
+            view.Primary();
+            yield return null;
+            bool back = stats.MaxHealth == max0 + (inventory.GetBonus().maxHealth - bonus0.maxHealth) && stats.Damage == dmg0 + (inventory.GetBonus().damage - bonus0.damage) && hp.Max == stats.MaxHealth;
+            Log($"BATTLE UNEQUIP max={stats.MaxHealth} dmg={stats.Damage} hp={hp.Current}/{hp.Max} {(back ? "OK" : "FAIL")}");
         }
 
         IEnumerator LegendaryTest()
