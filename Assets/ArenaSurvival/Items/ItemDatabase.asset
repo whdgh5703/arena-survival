@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d758e3e0340fffb4a9518164f77498c6, type: 3}
+  m_Name: ItemDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvival.ItemDatabase
+  items:
+  - {fileID: 11400000, guid: b3673348e8747384e88ea7d0932a3896, type: 2}
+  - {fileID: 11400000, guid: 27b7ae292ab8ed9489a1e7deec38d6fb, type: 2}
+  - {fileID: 11400000, guid: f9add99fb08a97741bc36cbf7f499226, type: 2}
+  - {fileID: 11400000, guid: aac59491493a08347b5845bb68faacc3, type: 2}
+  - {fileID: 11400000, guid: a02f20cd66059dc48af0d7bd0d78a40c, type: 2}
+  - {fileID: 11400000, guid: 3772b2540de30ed4d87c53be7e4bdb03, type: 2}
+  - {fileID: 11400000, guid: 8ea82b91ca7c73a42973aa6de44f21b0, type: 2}
+  - {fileID: 11400000, guid: b2a8452402f1d8c40a51a4f6575cc6ee, type: 2}
+  - {fileID: 11400000, guid: 74a2a5fcdf4f152429a94ae4fa801ddb, type: 2}
+  - {fileID: 11400000, guid: 70bc022b9e13f02438344846904787b1, type: 2}
+  - {fileID: 11400000, guid: 47be31e94412a9f4b8e0b39eff93a16c, type: 2}
+  - {fileID: 11400000, guid: 5ceab5bda724f6649a85e5d8b2183747, type: 2}

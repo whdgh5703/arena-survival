@@ -1,0 +1,35 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.unityproj
+.vs/
+.vscode/
+.idea/
+*.tmp
+crashlytics-buildid.txt
+
+# 자동 테스트 출력
+smoke*/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+~$*
+
+# 그림 생성기 미리보기
+Tools/ArtGenerator/preview_*.png
+Tools/ArtGenerator/__pycache__/

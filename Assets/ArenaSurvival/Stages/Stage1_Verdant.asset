@@ -1,0 +1,257 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5aaca1df9f53ed4ea4a5dec3586d9b9, type: 3}
+  m_Name: Stage1_Verdant
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvival.StageData
+  nameKey: stage.1
+  background: {r: 0.06, g: 0.1, b: 0.07, a: 1}
+  floor: {r: 0.12, g: 0.2, b: 0.13, a: 1}
+  grid: {r: 1, g: 1, b: 1, a: 0.05}
+  wall: {r: 0.3, g: 0.45, b: 0.28, a: 1}
+  obstacleColor: {r: 0.3, g: 0.4, b: 0.25, a: 1}
+  hazardColor: {r: 0, g: 0, b: 0, a: 0}
+  goldMultiplier: 1
+  planet: {fileID: 21300000, guid: 493cb0caf76f4fd468e3f6e7e554e673, type: 3}
+  floorSprite: {fileID: 21300000, guid: c9bfbb29d43071d429173585cb4e679b, type: 3}
+  obstacleSprite: {fileID: 21300000, guid: 53ea85fb9702809458823d8beb86c338, type: 3}
+  hazardSprite: {fileID: 0}
+  obstacles:
+  - position: {x: -8, y: 3.5}
+    size: {x: 1, y: 1}
+    hazard: 0
+  - position: {x: 8, y: -3.5}
+    size: {x: 1, y: 1}
+    hazard: 0
+  waves:
+  - groups:
+    - prefab: {fileID: 4244943632970980673, guid: a1585939c29ca00458883674085dc3b4, type: 3}
+      count: 8
+    spawnInterval: 0.655
+    speedMultiplier: 1
+    healthMultiplier: 1
+    boss: {fileID: 0}
+    bossName: 
+    bossHealth: 0
+  - groups:
+    - prefab: {fileID: 4244943632970980673, guid: a1585939c29ca00458883674085dc3b4, type: 3}
+      count: 10
+    - prefab: {fileID: 7578792970081020891, guid: 399dc2a75bc3853479effa20d1fd6679, type: 3}
+      count: 3
+    spawnInterval: 0.61
+    speedMultiplier: 1.035
+    healthMultiplier: 1.17
+    boss: {fileID: 0}
+    bossName: 
+    bossHealth: 0
+  - groups:
+    - prefab: {fileID: 4244943632970980673, guid: a1585939c29ca00458883674085dc3b4, type: 3}
+      count: 12
+    - prefab: {fileID: 7578792970081020891, guid: 399dc2a75bc3853479effa20d1fd6679, type: 3}
+      count: 4
+    - prefab: {fileID: 1108583386410522058, guid: 38b470b977a34f04aacaab3dca606fb2, type: 3}
+      count: 2
+    spawnInterval: 0.565
+    speedMultiplier: 1.07
+    healthMultiplier: 1.34
+    boss: {fileID: 0}
+    bossName: 
+    bossHealth: 0
+  - groups:
+    - prefab: {fileID: 4244943632970980673, guid: a1585939c29ca00458883674085dc3b4, type: 3}
+      count: 14
+    - prefab: {fileID: 7578792970081020891, guid: 399dc2a75bc3853479effa20d1fd6679, type: 3}
+      count: 5
+    - prefab: {fileID: 1108583386410522058, guid: 38b470b977a34f04aacaab3dca606fb2, type: 3}
+      count: 3
+    spawnInterval: 0.52
+    speedMultiplier: 1.105
+    healthMultiplier: 1.51
+    boss: {fileID: 0}
+    bossName: 
+    bossHealth: 0
+  - groups:
+    - prefab: {fileID: 4244943632970980673, guid: a1585939c29ca00458883674085dc3b4, type: 3}
+      count: 8
+    - prefab: {fileID: 7578792970081020891, guid: 399dc2a75bc3853479effa20d1fd6679, type: 3}
+      count: 3
+    - prefab: {fileID: 1108583386410522058, guid: 38b470b977a34f04aacaab3dca606fb2, type: 3}
+      count: 2
+    spawnInterval: 0.8
+    speedMultiplier: 1.14
+    healthMultiplier: 1.6800001
+    boss: {fileID: 7970939135902315891, guid: 78d5586b05707c647a8f84d0ace8960a, type: 3}
+    bossName: WARDEN
+    bossHealth: 160
+  - groups:
+    - prefab: {fileID: 4244943632970980673, guid: a1585939c29ca00458883674085dc3b4, type: 3}
+      count: 18
+    - prefab: {fileID: 7578792970081020891, guid: 399dc2a75bc3853479effa20d1fd6679, type: 3}
+      count: 7
+    - prefab: {fileID: 1108583386410522058, guid: 38b470b977a34f04aacaab3dca606fb2, type: 3}
+      count: 5
+    spawnInterval: 0.42999998
+    speedMultiplier: 1.175
+    healthMultiplier: 1.85
+    boss: {fileID: 0}
+    bossName: 
+    bossHealth: 0
+  - groups:
+    - prefab: {fileID: 4244943632970980673, guid: a1585939c29ca00458883674085dc3b4, type: 3}
+      count: 20
+    - prefab: {fileID: 7578792970081020891, guid: 399dc2a75bc3853479effa20d1fd6679, type: 3}
+      count: 8
+    - prefab: {fileID: 1108583386410522058, guid: 38b470b977a34f04aacaab3dca606fb2, type: 3}
+      count: 6
+    spawnInterval: 0.385
+    speedMultiplier: 1.21
+    healthMultiplier: 2.02
+    boss: {fileID: 0}
+    bossName: 
+    bossHealth: 0
+  - groups:
+    - prefab: {fileID: 4244943632970980673, guid: a1585939c29ca00458883674085dc3b4, type: 3}
+      count: 22
+    - prefab: {fileID: 7578792970081020891, guid: 399dc2a75bc3853479effa20d1fd6679, type: 3}
+      count: 9
+    - prefab: {fileID: 1108583386410522058, guid: 38b470b977a34f04aacaab3dca606fb2, type: 3}
+      count: 7
+    spawnInterval: 0.33999997
+    speedMultiplier: 1.245
+    healthMultiplier: 2.19
+    boss: {fileID: 0}
+    bossName: 
+    bossHealth: 0
+  - groups:
+    - prefab: {fileID: 4244943632970980673, guid: a1585939c29ca00458883674085dc3b4, type: 3}
+      count: 24
+    - prefab: {fileID: 7578792970081020891, guid: 399dc2a75bc3853479effa20d1fd6679, type: 3}
+      count: 10
+    - prefab: {fileID: 1108583386410522058, guid: 38b470b977a34f04aacaab3dca606fb2, type: 3}
+      count: 8
+    spawnInterval: 0.29499996
+    speedMultiplier: 1.28
+    healthMultiplier: 2.3600001
+    boss: {fileID: 0}
+    bossName: 
+    bossHealth: 0
+  - groups:
+    - prefab: {fileID: 4244943632970980673, guid: a1585939c29ca00458883674085dc3b4, type: 3}
+      count: 12
+    - prefab: {fileID: 7578792970081020891, guid: 399dc2a75bc3853479effa20d1fd6679, type: 3}
+      count: 6
+    - prefab: {fileID: 1108583386410522058, guid: 38b470b977a34f04aacaab3dca606fb2, type: 3}
+      count: 4
+    spawnInterval: 0.6
+    speedMultiplier: 1.315
+    healthMultiplier: 2.53
+    boss: {fileID: 3016682154694088642, guid: b95891a9fcc3bec4d9426e77a4191859, type: 3}
+    bossName: VERDANT LORD
+    bossHealth: 420
+  ambient: 1
+  blockers:
+  - sprite: {fileID: 21300000, guid: 6191794657196cf4f90a6c73f8bc8bfd, type: 3}
+    scale: 1.25
+    radius: 0.3
+  - sprite: {fileID: 21300000, guid: 1975ce1ab002d2e4ba264119f1f56b12, type: 3}
+    scale: 1.25
+    radius: 0.3
+  - sprite: {fileID: 21300000, guid: 726dc0e82d15e274182b0a976553270b, type: 3}
+    scale: 1.3
+    radius: 0.28
+  - sprite: {fileID: 21300000, guid: c5e32b06f1e8f5b499c9570aab37c88d, type: 3}
+    scale: 1.2
+    radius: 0.3
+  - sprite: {fileID: 21300000, guid: c23b5687b5cefb04eaf8c03f8cd924e7, type: 3}
+    scale: 1.25
+    radius: 0.48
+  smallBlockers:
+  - sprite: {fileID: 21300000, guid: 7529d36bf602b6e478be54a2c22c0a84, type: 3}
+    scale: 0.85
+    radius: 0.33
+  - sprite: {fileID: 21300000, guid: cdf4035b88bae7648a4b3ef17137d358, type: 3}
+    scale: 0.8
+    radius: 0.3
+  - sprite: {fileID: 21300000, guid: c23b5687b5cefb04eaf8c03f8cd924e7, type: 3}
+    scale: 0.75
+    radius: 0.3
+  decor:
+  - sprite: {fileID: 21300000, guid: e147b04b189234c428b42c980eabba53, type: 3}
+    scale: 0.7
+    radius: 0
+  - sprite: {fileID: 21300000, guid: 2c6a894d82b521f42b06297cfbe48847, type: 3}
+    scale: 0.7
+    radius: 0
+  - sprite: {fileID: 21300000, guid: c5f18432bba7afa468d30852d3afe6f3, type: 3}
+    scale: 0.7
+    radius: 0
+  - sprite: {fileID: 21300000, guid: 62deac61e1b47bd4c873b6dc257a0cc7, type: 3}
+    scale: 0.7
+    radius: 0
+  - sprite: {fileID: 21300000, guid: 32efadc5ca1eede449e7d0a060479b90, type: 3}
+    scale: 0.6
+    radius: 0
+  - sprite: {fileID: 21300000, guid: fc7aa1d05326b564bb8710c060008d16, type: 3}
+    scale: 0.6
+    radius: 0
+  - sprite: {fileID: 21300000, guid: 96c58ca80bd670a4a939b70f1bacaf1b, type: 3}
+    scale: 0.65
+    radius: 0
+  - sprite: {fileID: 21300000, guid: 2b8784f44e9c66d469387439b400a587, type: 3}
+    scale: 0.6
+    radius: 0
+  - sprite: {fileID: 21300000, guid: d2d6b030f9d076a4daa78c7785d9dee1, type: 3}
+    scale: 0.6
+    radius: 0
+  - sprite: {fileID: 21300000, guid: a5ad071ae3d092a40930ac7f8a7a5197, type: 3}
+    scale: 0.6
+    radius: 0
+  - sprite: {fileID: 21300000, guid: 8ab7ec5a3957a244fafba01d20a7447c, type: 3}
+    scale: 0.6
+    radius: 0
+  - sprite: {fileID: 21300000, guid: 3fefe258681ceeb40913200ffada3b85, type: 3}
+    scale: 0.6
+    radius: 0
+  - sprite: {fileID: 21300000, guid: cb0e00a5dbbd95b41b142cbb793f7263, type: 3}
+    scale: 0.6
+    radius: 0
+  - sprite: {fileID: 21300000, guid: c02d97604c8d17b4ab732662c8fb094d, type: 3}
+    scale: 0.6
+    radius: 0
+  - sprite: {fileID: 21300000, guid: 72441a7bd1c5b1143be873dc1f26c6fe, type: 3}
+    scale: 0.55
+    radius: 0
+  - sprite: {fileID: 21300000, guid: a76e3f35c32b2f54cba6c6baec2b0ccd, type: 3}
+    scale: 0.6
+    radius: 0
+  border:
+  - sprite: {fileID: 21300000, guid: 6191794657196cf4f90a6c73f8bc8bfd, type: 3}
+    scale: 1.15
+    radius: 0
+  - sprite: {fileID: 21300000, guid: 1975ce1ab002d2e4ba264119f1f56b12, type: 3}
+    scale: 1.15
+    radius: 0
+  - sprite: {fileID: 21300000, guid: 726dc0e82d15e274182b0a976553270b, type: 3}
+    scale: 1.2
+    radius: 0
+  - sprite: {fileID: 21300000, guid: e147b04b189234c428b42c980eabba53, type: 3}
+    scale: 1
+    radius: 0
+  - sprite: {fileID: 21300000, guid: 2c6a894d82b521f42b06297cfbe48847, type: 3}
+    scale: 1
+    radius: 0
+  - sprite: {fileID: 21300000, guid: c5e32b06f1e8f5b499c9570aab37c88d, type: 3}
+    scale: 1.1
+    radius: 0
+  hazards: []
+  clusterCount: 7
+  decorCount: 45
+  hazardCount: 0
